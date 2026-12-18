@@ -2,7 +2,8 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?Host not in .env}
+      POSTGRES_HOST: ${POSTGRES_HOST:?Host not in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Name not in .env}
       POSTGRES_USER: ${POSTGRES_USER:?User not in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password not in .env}
     ports:
@@ -24,9 +25,9 @@ services:
         condition: service_healthy
     environment:
       PORT: "9090"
-      DB_HOST: postgres
+      DB_HOST: ${POSTGRES_HOST:?Host not in .env}
       DB_PORT: "5432"
-      DB_NAME: ${POSTGRES_DB:?Host not in .env}
+      DB_NAME: ${POSTGRES_DB:?Name not in .env}
       DB_USER: ${POSTGRES_USER:?User not in .env}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Password not in .env}
       KTOR_DEPLOYMENT_PORT: "9090"
