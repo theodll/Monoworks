@@ -8,6 +8,9 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.*
 import io.ktor.utils.io.toByteArray
 import kotlinx.io.files.Path
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -22,15 +25,58 @@ data class ReportLimits(
     val MaxZipEntries: Int = 100
 )
 
+
+
 final class CrashReport ( report: ByteArray, reportLimits: ReportLimits = ReportLimits() )
 {
     private var m_ReportJSON: String? = null;
     private val m_ReportLimits: ReportLimits = reportLimits;
     private val m_ZippedReport: ByteArray = report;
 
+    @Serializable
+    data class CrashReportData(
+        @SerialName("Application") val application: ApplicationInfo,
+        @SerialName("Crash-Time") val crashTime: String,
+        @SerialName("System") val system: SystemInfo
+    )
+
+    @Serializable
+    data class ApplicationInfo(
+        @SerialName("Build-Branch") val buildBranch: String,
+        @SerialName("Build-Commit-Hash") val buildCommitHash: String,
+        @SerialName("Client-Version") val clientVersion: String,
+        @SerialName("Engine-Uptime") val engineUptime: Long,
+        @SerialName("Engine-Version") val engineVersion: String,
+        @SerialName("Graphics-API") val graphicsApi: Long
+    )
+
+    @Serializable
+    data class SystemInfo(
+        @SerialName("CPU-Architecture") val cpuArchitecture: String,
+        @SerialName("Graphics-Vendor") val graphicsVendor: Long,
+        @SerialName("Memory") val memory: MemoryInfo,
+        @SerialName("Operating-System-Name") val operatingSystemName: String,
+        @SerialName("Operating-System-Version") val operatingSystemVersion: String
+    )
+
+    @Serializable
+    data class MemoryInfo(
+        @SerialName("Engine") val engine: Long,
+        @SerialName("Total") val total: Long,
+        @SerialName("Used") val used: Long
+    )
+
     init
     {
+
+        val json = Json{ true };
         val JSONBytes = this.ExtractJSON();
+        val jsonString = JSONBytes.toString();
+
+        val deserialized = json.decodeFromString<CrashReportData>( jsonString );
+        
+
+
 
     }
 
@@ -46,8 +92,10 @@ final class CrashReport ( report: ByteArray, reportLimits: ReportLimits = Report
         file.writeBytes( m_ZippedReport );
 
 
-        // generate UUID
-        // save report with the UUID as name at dirPath
+
+
+        // x generate UUID
+        // x save report with the UUID as name at dirPath
         // build up a query using the information from m_ReportJSON and link to the file/UUID
         // store the query in a database
     }
