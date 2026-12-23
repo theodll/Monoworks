@@ -1,36 +1,45 @@
 
-add_executable( MonoCrashReporter "source/core/MonoCrashReporter.hh"  "source/core/Utils.hh" "source/core/Utils.cc" "source/core/MonoCrashReporter.cpp")
+add_executable(MonoCrashReporter "source/core/MonoCrashReporter.hh" "source/core/Utils.hh" "source/core/Utils.cc" "source/core/MonoCrashReporter.cpp")
 
-if (WIN32)
-#set_target_properties(MonoCrashReporter PROPERTIES WIN32_EXECUTABLE TRUE )
-target_sources( MonoCrashReporter PRIVATE "source/core/win32/MonoCrashReporterWin32.cc" "source/core/win32/UtilsWin32.cc"  "source/core/win32/main.cpp")
-target_link_libraries( MonoCrashReporter PRIVATE DbgHelp )
+if(WIN32)
+    # set_target_properties(MonoCrashReporter PROPERTIES WIN32_EXECUTABLE TRUE )
+    target_sources(MonoCrashReporter PRIVATE "source/core/win32/MonoCrashReporterWin32.cc" "source/core/win32/UtilsWin32.cc" "source/core/win32/main.cpp")
+    target_link_libraries(MonoCrashReporter PRIVATE DbgHelp)
+
+    set(CMAKE_PREFIX_PATH "C:/Qt/6.11.1/msvc2022_64")
 endif()
 
-target_include_directories( MonoCrashReporter PRIVATE "source/" "../" "../extern/tomlplusplus/include/" "../extern/libzip/" "../extern/libzip/xcode/" )
+find_package(
+    Qt6
+    REQUIRED COMPONENTS
+    Core
+    Gui
+    Widgets
+    OpenGLWidgets)
 
-target_link_libraries( MonoCrashReporter PRIVATE Boost::headers tomlplusplus::tomlplusplus zip )
+target_include_directories(MonoCrashReporter PRIVATE "source/" "../" "../extern/tomlplusplus/include/" "../extern/libzip/" "../extern/libzip/xcode/")
 
+target_link_libraries(MonoCrashReporter PRIVATE Boost::headers tomlplusplus::tomlplusplus zip)
 
-if (MSVC)
+if(MSVC)
     target_compile_options(MonoCrashReporter PRIVATE
         /W4
         /WX
         /EHsc
     )
 else()
-target_compile_options(MonoCrashReporter PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-)
+    target_compile_options(MonoCrashReporter PRIVATE
+        -Wall
+        -Wextra
+        -Werror
+    )
 endif()
 
-if (WIN32)
+if(WIN32)
     target_compile_definitions(MonoCrashReporter PRIVATE MW_PLATFORM_WINDOWS)
-elseif (UNIX AND NOT APPLE)                        
+elseif(UNIX AND NOT APPLE)
     target_compile_definitions(MonoCrashReporter PRIVATE MW_PLATFORM_LINUX)
-elseif (APPLE)                                     
+elseif(APPLE)
     target_compile_definitions(MonoCrashReporter PRIVATE MW_PLATFORM_OSX)
 endif()
 
