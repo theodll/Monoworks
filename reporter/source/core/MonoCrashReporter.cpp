@@ -97,7 +97,7 @@ namespace Monoworks
 			int res = 0;
 			if ( ( res = ReadPipe( &readystatus, sizeof( readystatus ), &bytesRead ) ) != 0 )
 			{
-				MW_CRASH_REPORTER_ERROR( "Failed to read Heartbeat Pipe (Win32 Error: {})", res );
+				MW_CRASH_REPORTER_ERROR( "Failed to read Heartbeat Pipe (Error: {:#x})", res );
 				return -1;
 			}
 

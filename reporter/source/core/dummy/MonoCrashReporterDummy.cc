@@ -18,41 +18,41 @@ namespace Monoworks
 	int CMonoCrashReporter::Init( [[maybe_unused]] int argc, [[maybe_unused]] wchar_t** pArgv ) noexcept
 	{
         MW_CRASH_REPORTER_INFO("Crash Reporter compiled with dummy backend. Init stage was called.");
-        return 0;
+        return -2;
 	}
 
 	int CMonoCrashReporter::HandleGPUCrash() noexcept
 	{
         MW_CRASH_REPORTER_INFO("Crash Reporter compiled with dummy backend. GPU crash occured but was not handled.");
-		return 0;
+		return -2;
 	}
 
 
 	int CMonoCrashReporter::CheckHeartbeat() noexcept
 	{
-		return 0;
+		return -2;
 	}
 
 	int CMonoCrashReporter::DumpCore() noexcept
 	{
         MW_CRASH_REPORTER_INFO("Crash Reporter compiled with dummy backend. Core dump instructed but not executed.");
-		return  0;
+		return  -2;
 	}
 
 	int CMonoCrashReporter::ReadPipe( [[maybe_unused]] void* pBuf, [[maybe_unused]] size_t nSize, [[maybe_unused]] size_t* pBytesRead )
 	{
-		return 0;
+		return -2;
 	}
 
 	int CMonoCrashReporter::PreDumpSteps() noexcept
 	{
-		return 0;
+		return -2;
 	}
 
 	int CMonoCrashReporter::TerminateEngine() noexcept
 	{
         MW_CRASH_REPORTER_INFO("Crash Reporter compiled with dummy backend. Engine termination was instructed but not executed.");
-		return 0;
+		return -2;
 	}
 
 	int CMonoCrashReporter::DumpSystemData( [[maybe_unused]] SystemMetaData* pMeta ) noexcept
@@ -69,8 +69,15 @@ namespace Monoworks
         MW_CRASH_REPORTER_INFO("Crash Reporter compiled with dummy backend. System Data dump was instructed but not executed. (Filled with defined values.)");
 
 
-		return 0;
+		return -2;
 
 	}
+
+
+	int RelocateDump( [[maybe_unused]] const std::filesystem::path& dir ) noexcept
+	{
+		return -2;
+	}
+
 
 }

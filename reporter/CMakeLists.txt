@@ -6,20 +6,25 @@ if(WIN32)
     target_sources(MonoCrashReporter PRIVATE "source/core/win32/MonoCrashReporterWin32.cc" "source/core/win32/UtilsWin32.cc" "source/core/win32/main.cpp")
     target_link_libraries(MonoCrashReporter PRIVATE DbgHelp)
 
+    list(APPEND CMAKE_PREFIX_PATH "C:/Qt/6.11.1/msvc2022_64")
     set(CMAKE_PREFIX_PATH "C:/Qt/6.11.1/msvc2022_64")
+    
+elseif(APPLE)
+    find_program(QT_HOST_PATH_EXECUTABLE
+        NAMES qmake6 qmake
+        HINTS
+            "/opt/homebrew/opt/qt/bin"
+            "$ENV{HOME}/Qt/6.11.1/macos/bin"
+    )
+
+    if(QT_HOST_PATH_EXECUTABLE)
+        get_filename_component(QT_BIN_DIR "${QT_HOST_PATH_EXECUTABLE}" DIRECTORY)
+        get_filename_component(QT_PREFIX_PATH "${QT_BIN_DIR}" DIRECTORY)
+        list(APPEND CMAKE_PREFIX_PATH "${QT_PREFIX_PATH}")
+    endif()
 else()
     target_sources( MonoCrashReporter PRIVATE "source/core/dummy/main.cpp" "source/core/dummy/MonoCrashReporterDummy.cc"  )
-
 endif()
-
-find_package(
-    Qt6
-    REQUIRED COMPONENTS
-    Core
-    Gui
-    Widgets
-    OpenGLWidgets)
-
 target_include_directories(MonoCrashReporter PRIVATE "source/" "../" "../extern/tomlplusplus/include/" "../extern/libzip/" "../extern/libzip/xcode/")
 
 target_link_libraries(MonoCrashReporter PRIVATE Boost::headers tomlplusplus::tomlplusplus zip)
