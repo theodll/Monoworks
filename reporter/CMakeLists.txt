@@ -1,5 +1,6 @@
 
-add_executable(MonoCrashReporter "source/core/MonoCrashReporter.hh" "source/core/Utils.hh" "source/core/Utils.cc" "source/core/MonoCrashReporter.cpp")
+add_executable(MonoCrashReporter "source/core/MonoCrashReporter.hh" "source/core/Utils.hh" "source/core/Utils.cc" "source/core/MonoCrashReporter.cpp"
+    source/core/ReportPopup.cc)
 
 if(WIN32)
     # set_target_properties(MonoCrashReporter PROPERTIES WIN32_EXECUTABLE TRUE )
@@ -22,6 +23,8 @@ elseif(APPLE)
         get_filename_component(QT_PREFIX_PATH "${QT_BIN_DIR}" DIRECTORY)
         list(APPEND CMAKE_PREFIX_PATH "${QT_PREFIX_PATH}")
     endif()
+    target_sources( MonoCrashReporter PRIVATE "source/core/dummy/main.cpp" "source/core/dummy/MonoCrashReporterDummy.cc"  )
+
 else()
     target_sources( MonoCrashReporter PRIVATE "source/core/dummy/main.cpp" "source/core/dummy/MonoCrashReporterDummy.cc"  )
 endif()
