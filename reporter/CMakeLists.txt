@@ -55,3 +55,14 @@ elseif(APPLE)
 endif()
 
 target_compile_definitions(MonoCrashReporter PRIVATE MW_CRASH_REPORTER TRACY_ENABLE)
+
+
+find_package(Qt6 6.11 REQUIRED COMPONENTS
+    Core Gui Widgets
+)
+
+target_link_libraries(MonoCrashReporter PRIVATE
+    Qt6::Core
+    Qt6::Gui 
+    Qt6::Widgets
+)
