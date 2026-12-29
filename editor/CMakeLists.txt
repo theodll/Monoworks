@@ -4,19 +4,24 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON) 
 set(CMAKE_AUTORCC ON)
 
-if(WIN32)
-    set(CMAKE_PREFIX_PATH "C:/Qt/6.11.1/msvc2022_64")
+if(NOT Qt6_DIR)
+    find_path(Qt6_DIR
+        NAMES Qt6Config.cmake
+        PATHS
+            "$ENV{HOME}/Qt"
+            "C:/Qt"
+            "/opt/Qt"
+        PATH_SUFFIXES
+            "6.11.1/macos/lib/cmake/Qt6"
+            "6.11.1/msvc2022_64/lib/cmake/Qt6"
+            "6.11.1/gcc_64/lib/cmake/Qt6"
+        NO_DEFAULT_PATH
+    )
 endif()
 
-find_package(
-    Qt6
-    REQUIRED COMPONENTS 
-    Core 
-    Gui
-    Qml
-    Quick
-    Widgets
-    OpenGLWidgets)
+find_package(Qt6 6.11 REQUIRED COMPONENTS
+    Core Gui Qml Quick Widgets OpenGLWidgets
+)
 
 add_subdirectory(thirdparty/KDDockWidgets)
 

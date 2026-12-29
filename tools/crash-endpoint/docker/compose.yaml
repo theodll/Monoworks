@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_HOST: ${POSTGRES_HOST:?Host not in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Name not in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?User not in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password not in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/dataD
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ktor -d monoworks" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ktor:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: "9090"
+      DB_HOST: ${POSTGRES_HOST:?Host not in .env}
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:?Name not in .env}
+      DB_USER: ${POSTGRES_USER:?User not in .env}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Password not in .env}
+      KTOR_DEPLOYMENT_PORT: "9090"
+    ports:
+      - "9090:9090"
+    volumes:
+      - reports_data:/app/reports
+
+volumes:
+  pgdata:
+  reports_data:
